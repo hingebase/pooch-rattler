@@ -119,15 +119,19 @@ def test_tombi() -> None:
     subprocess.run([tombi, "lint"], check=True)  # ruff: ignore[subprocess-without-shell-equals-true]
 
 
-@pytest.mark.xfail(
-    os.getenv("PIXI_PROJECT_NAME") == "pooch-rattler"
-        and sys.platform == "win32"
-        and sys.version_info >= (3, 15),
-    reason="https://conda-forge.org/blog/2026/09/03/python-315/",
-)
 def test_ty(monkeypatch: pytest.MonkeyPatch) -> None:
     """Type checking with ty."""
-    argv = ["ty", "check", "--python", sys.executable]
+    argv = ["ty", "check"]
+    if (
+        os.getenv("PIXI_PROJECT_NAME") == "pooch-rattler"
+        and sys.platform == "win32"
+        and sys.version_info >= (3, 15)
+    ):
+        # https://github.com/astral-sh/ty/issues/4929
+        argv += ["--extra-search-path", sysconfig.get_path("platlib")]
+        monkeypatch.delenv("CONDA_PREFIX")
+    else:
+        argv += ["--python", sys.executable]
     _run_module_or_executable(argv, monkeypatch)
 
 
