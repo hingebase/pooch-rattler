@@ -45,12 +45,12 @@ dev = [
     "bustapi >=0.16.0",
     "nodejs-wheel-binaries <=20.18.0; sys_platform == 'darwin' and platform_release < '20'",
     "nodejs-wheel-binaries <=22.20.0; sys_platform == 'darwin' and platform_release < '22'",
-    "pyrefly >=1.5.0",
+    "pyrefly >=1.5.2",
     "pytest >=9.2.0",
     "ruff >=0.17.6",
-    "tombi >=1.11.3",
+    "tombi >=1.11.4",
     "tqdm >=4.67.2",
-    "ty >=0.0.107",
+    "ty >=1.1.0",
     "types-tqdm >=4.67.2",
 ]
 
