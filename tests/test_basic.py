@@ -165,7 +165,7 @@ class _MinimalProgressDisplay:
     def reset(self) -> None:
         self.count = 0
 
-    def close(self) -> None:  # ruff: ignore[no-self-use]
+    def close(self) -> None:  # ruff: ignore[unused-self]
         print(file=sys.stderr)  # ruff: ignore[print]
 
 

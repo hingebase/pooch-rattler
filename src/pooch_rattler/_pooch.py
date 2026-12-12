@@ -386,7 +386,7 @@ def choose_downloader(url: str, progressbar: Literal[False] = ...) -> (
 )
 def choose_downloader(
     url: str,
-    progressbar: bool | Progress,  # ruff: ignore[boolean-type-hint-positional-argument]
+    progressbar: bool | Progress,  # ruff: ignore[boolean-annotated-positional-parameter]
 ) -> RattlerDownloader | _BuiltInDownloader: ...
 
 
@@ -402,7 +402,7 @@ def choose_downloader(
 )
 def choose_downloader(
     url: str,
-    progressbar: bool | Progress = False,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
+    progressbar: bool | Progress = False,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
 ) -> RattlerDownloader | _BuiltInDownloader:
     if not progressbar and url.startswith(
         ("gcs://", "http://", "https://", "oci://", "s3://"),
@@ -448,7 +448,7 @@ def install(
     @functools.wraps(pooch.downloaders.choose_downloader, updated=())  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType]
     def wrapper(
         url: str,
-        progressbar: bool | Progress = False,  # ruff: ignore[boolean-default-value-positional-argument, boolean-type-hint-positional-argument]
+        progressbar: bool | Progress = False,  # ruff: ignore[boolean-positional-parameter-default, boolean-annotated-positional-parameter]
     ) -> RattlerDownloader | _BuiltInDownloader:
         if not progressbar and url.startswith(
             ("gcs://", "http://", "https://", "oci://", "s3://"),
