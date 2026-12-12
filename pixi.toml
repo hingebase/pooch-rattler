@@ -16,7 +16,7 @@ channels = ["conda-forge"]
 ignore-pypi-mapping = true
 
 [package.host-dependencies]
-uv = ">=0.13.4,<0.14.0"
+uv = ">=0.13.14,<0.14.0"
 
 [package.run-dependencies]
 anyio = ">=4.14.0,<5.0.0"

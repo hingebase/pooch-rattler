@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv-build >=0.13.4,<0.14.0"]
+requires = ["uv-build >=0.13.14,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -93,7 +93,8 @@ all = "error"
 truthiness-test-of-none-union = "ignore"
 
 [tool.uv]
-required-version = ">=0.13.4"
+preview-features = ["pypi-attestations"]
+required-version = ">=0.13.14"
 
 [[tool.uv.index]]
 name = "testpypi"
